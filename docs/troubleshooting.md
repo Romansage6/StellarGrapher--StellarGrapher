@@ -29,6 +29,15 @@ and `/api/contract/[id]/storage/full` returns nothing.
 
 See [ENVIRONMENT.md](../ENVIRONMENT.md) for the full variable reference.
 
+## Indexer broken after an upgrade
+
+**Symptom.** After upgrading, the indexer fails on its migrations (Prisma error
+`P3009`), or you need to return to the previous release.
+
+**Fix.** Follow
+[Rolling back a migration](../indexer/README.md#rolling-back-a-migration). Don't
+just start the older release: its code expects the older schema.
+
 ## RPC endpoint returning 429
 
 **Symptom.** Indexer logs show HTTP `429 Too Many Requests` from the Soroban

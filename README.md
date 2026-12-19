@@ -32,6 +32,7 @@ When a developer deploys a Soroban contract, they need to inspect its storage st
 - Auto-refreshing ledger overview (polls every 6 seconds — no streaming connection)
 - Network statistics (TPS, ledger close time, active contracts)
 - Search by transaction hash, contract ID, account address, or ledger sequence
+- Copy a public link to the current page that names the selected network (`?network=`). Set `NEXT_PUBLIC_SITE_URL` so it uses your public address. The parameter labels the link; the data shown always comes from the network the deployment is configured for
 
 ### Developer Tools
 - In-browser contract invocation (call any contract function directly from Prism)
@@ -66,7 +67,7 @@ When a developer deploys a Soroban contract, they need to inspect its storage st
                     └───────────────────────────────┘
 ```
 
-The repository is three parts: `frontend/` (the explorer itself), `indexer/` (an optional service described below), and `contracts/` — Soroban contracts that exist to be looked at. `contracts/showcase` deliberately uses every feature the explorer renders (all three storage durabilities, typed events, the full range of ScVal shapes in its ABI, and a function that always fails), so each panel can be verified against a contract you control instead of hunting for a mainnet one that happens to exercise it. See [contracts/README.md](./contracts/README.md) for the deploy recipe.
+The repository is three parts: `frontend/` (the explorer itself), `indexer/` (an optional service described below), and `contracts/` — Soroban contracts that exist to be looked at. `contracts/showcase` deliberately uses every feature the explorer renders (all three storage durabilities, typed events, the full range of ScVal shapes in its ABI, and a function that always fails), so each panel can be verified against a contract you control instead of hunting for a mainnet one that happens to exercise it. `contracts/showcase-token` is a SEP-41 token for verifying token event indexing. See [contracts/README.md](./contracts/README.md) for the deploy recipe.
 
 The frontend works standalone against public RPC/Horizon endpoints — no database required. That gets you live chain state but is bounded by the RPC node's retention window (~24h) for events/history, and there's no way to enumerate a contract's storage keys via RPC at all (no such method exists). Running the optional `indexer/` service alongside it removes both limits for data observed since the indexer started: full invocation/event history and genuine storage-key enumeration, not just point lookups. It's forward-only by design — no historical backfill from before it started running.
 
@@ -258,8 +259,8 @@ New contributors can follow the [first-PR walkthrough](./docs/onboarding.md).
 | [ENVIRONMENT.md](./ENVIRONMENT.md) | Every environment variable, with defaults. |
 | [GLOSSARY.md](./GLOSSARY.md) | Soroban and Stellar terms in plain language. |
 | [adr/](./adr/README.md) | Architecture decision records. |
-| [indexer/README.md](./indexer/README.md) | Indexer flow diagram and database schema. |
-| [contracts/README.md](./contracts/README.md) | Showcase contract function reference. |
+| [indexer/README.md](./indexer/README.md) | Indexer flow diagram, database schema, and [migration rollback](./indexer/README.md#rolling-back-a-migration). |
+| [contracts/README.md](./contracts/README.md) | Showcase contract function reference and deployment instructions. |
 
 ## License
 

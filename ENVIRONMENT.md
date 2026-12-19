@@ -18,7 +18,7 @@ The frontend runs standalone against public endpoints with only
 | `NEXT_PUBLIC_NETWORK`       | no       | `testnet`                                 | Stellar network: `testnet`, `mainnet`, or `futurenet`. Selects the default Horizon/RPC endpoints. |
 | `NEXT_PUBLIC_HORIZON_URL`   | no       | per-network public Horizon URL            | Horizon REST endpoint. Override to use your own node. |
 | `NEXT_PUBLIC_SOROBAN_RPC_URL` | no     | per-network public Soroban RPC URL        | Soroban RPC endpoint for contract data. Override to use your own node. |
-| `NEXT_PUBLIC_SITE_URL`      | no       | `http://localhost:3000`                   | Public site URL, used to build absolute OG/social image URLs. |
+| `NEXT_PUBLIC_SITE_URL`      | no       | `http://localhost:3000`                   | Public site URL, used to build absolute OG/social image URLs and the links copied with **Copy link**. While it points at `localhost`, copied links use the address the page was opened on. |
 | `DATABASE_URL`              | no       | *(unset)*                                 | Postgres connection string. When set, the frontend serves indexer-backed data (full storage enumeration, unbounded history). When unset, it runs standalone against RPC. |
 | `DATABASE_POOL_MAX`         | no       | `10`                                      | Maximum Postgres pool connections. |
 | `DATABASE_IDLE_TIMEOUT_MS`  | no       | `10000`                                   | Close idle pool connections after this many milliseconds. |
