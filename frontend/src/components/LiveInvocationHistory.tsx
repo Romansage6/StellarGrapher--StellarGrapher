@@ -37,17 +37,23 @@ export default function LiveInvocationHistory({
 }: Props) {
   const [items, setItems] = useState(initialItems);
   const [nextCursor, setNextCursor] = useState(initialNextCursor);
+  const [stale, setStale] = useState(false);
 
   useEffect(() => {
     const id = setInterval(async () => {
       try {
         const res = await fetch(`/api/contract/${contractId}/invocations`);
-        if (!res.ok) return;
+        if (!res.ok) {
+          setStale(true);
+          return;
+        }
         const data = await res.json();
         setItems(data.invocations);
         setNextCursor(data.nextCursor ?? null);
+        setStale(false);
       } catch {
-        // keep showing the last good data
+        // keep showing the last good data, marked stale
+        setStale(true);
       }
     }, intervalMs);
     return () => clearInterval(id);
@@ -57,7 +63,7 @@ export default function LiveInvocationHistory({
     <>
       <div className="flex flex-wrap items-start justify-between gap-x-3">
         <div className={stickyHeader ? "min-w-0 sticky top-0 z-10 bg-prism-bg" : "min-w-0"}>
-          <SectionHeader title={title} count={items.length} cap={INVOCATION_PAGE_SIZE} live />
+          <SectionHeader title={title} count={items.length} cap={INVOCATION_PAGE_SIZE} live stale={stale} />
         </div>
         <div className="flex flex-wrap items-center gap-3 mb-3">
           {children}
